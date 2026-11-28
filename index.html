@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Дьявольские фрукты — One Piece</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background: linear-gradient(135deg, #172554, #111827, #431407);
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 20px;
+
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+
+        }
+
+        h1 {
+
+            margin-top: 0;
+
+            font-size: 28px;
+
+        }
+
+        .subtitle {
+
+            color: #cbd5e1;
+
+            margin-bottom: 35px;
+
+        }
+
+        .fruit {
+
+            min-height: 110px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin: 20px 0;
+
+            padding: 20px;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            color: #ffb36b;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background: #ff6b35;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+        button:hover {
+
+            background: #e85a25;
+
+            transform: scale(1.02);
+
+        }
+
+        button:active {
+
+            transform: scale(0.98);
+
+        }
+
+        .counter {
+
+            margin-top: 20px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+        }
+
+        .category {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🍈 Дьявольские фрукты</h1>
+
+    <div class="subtitle">One Piece — выбери свою судьбу!</div>
+
+    <div class="category" id="category">
+
+        Нажми кнопку, чтобы получить фрукт
+
+    </div>
+
+    <div class="fruit" id="fruit">
+
+        ?
+
+    </div>
+
+    <button onclick="getRandomFruit()">
+
+        🎲 Выбрать фрукт
+
+    </button>
+
+    <div class="counter">
+
+        Всего выборов: <span id="counter">0</span>
+
+    </div>
+
+</div>
+
+<script>
+
+const fruits = [
+
+    // Парамеция
+
+    "Gomu Gomu no Mi",
+
+    "Bara Bara no Mi",
+
+    "Sube Sube no Mi",
+
+    "Bomu Bomu no Mi",
+
+    "Kiro Kiro no Mi",
+
+    "Hana Hana no Mi",
+
+    "Doru Doru no Mi",
+
+    "Baku Baku no Mi",
+
+    "Mane Mane no Mi",
+
+    "Supa Supa no Mi",
+
+    "Toge Toge no Mi",
+
+    "Ori Ori no Mi",
+
+    "Bane Bane no Mi",
+
+    "Ito Ito no Mi",
+
+    "Noro Noro no Mi",
+
+    "Doa Doa no Mi",
+
+    "Awa Awa no Mi",
+
+    "Beri Beri no Mi",
+
+    "Sabi Sabi no Mi",
+
+    "Shari Shari no Mi",
+
+    "Horo Horo no Mi",
+
+    "Yomi Yomi no Mi",
+
+    "Kage Kage no Mi",
+
+    "Suke Suke no Mi",
+
+    "Nikyu Nikyu no Mi",
+
+    "Toshi Toshi no Mi",
+
+    "Jiki Jiki no Mi",
+
+    "Ope Ope no Mi",
+
+    "Shiro Shiro no Mi",
+
+    "Wara Wara no Mi",
+
+    "Oto Oto no Mi",
+
+    "Mero Mero no Mi",
+
+    "Doku Doku no Mi",
+
+    "Horu Horu no Mi",
+
+    "Choki Choki no Mi",
+
+    "Gura Gura no Mi",
+
+    "Kira Kira no Mi",
+
+    "Poke Poke no Mi",
+
+    "Woshu Woshu no Mi",
+
+    "Fuwa Fuwa no Mi",
+
+    "Deka Deka no Mi",
+
+    "Mato Mato no Mi",
+
+    "Fuku Fuku no Mi",
+
+    "Hobi Hobi no Mi",
+
+    "Buki Buki no Mi",
+
+    "Guru Guru no Mi",
+
+    "Beta Beta no Mi",
+
+    "Zushi Zushi no Mi",
+
+    "Bari Bari no Mi",
+
+    "Nui Nui no Mi",
+
+    "Giro Giro no Mi",
+
+    "Ato Ato no Mi",
+
+    "Jake Jake no Mi",
+
+    "Pamu Pamu no Mi",
+
+    "Sui Sui no Mi",
+
+    "Ton Ton no Mi",
+
+    "Hira Hira no Mi",
+
+    "Ishi Ishi no Mi",
+
+    "Fude Fude no Mi",
+
+    "Nagi Nagi no Mi",
+
+    "Chiyu Chiyu no Mi",
+
+    "Maki Maki no Mi",
+
+    "Soru Soru no Mi",
+
+    "Mira Mira no Mi",
+
+    "Pero Pero no Mi",
+
+    "Bisu Bisu no Mi",
+
+    "Bata Bata no Mi",
+
+    "Buku Buku no Mi",
+
+    "Kuri Kuri no Mi",
+
+    "Shibo Shibo no Mi",
+
+    "Memo Memo no Mi",
+
+    "Mochi Mochi no Mi",
+
+    "Hoya Hoya no Mi",
+
+    "Netsu Netsu no Mi",
+
+    "Kuku Kuku no Mi",
+
+    "Gocha Gocha no Mi",
+
+    "Oshi Oshi no Mi",
+
+    "Kobu Kobu no Mi",
+
+    "Kibi Kibi no Mi",
+
+    "Toki Toki no Mi",
+
+    "Juku Juku no Mi",
+
+    "Shiku Shiku no Mi",
+
+    "Wapu Wapu no Mi",
+
+    "Riki Riki no Mi",
+
+    "Nomi Nomi no Mi",
+
+    "Shima Shima no Mi",
+
+    "Gabu Gabu no Mi",
+
+    "Aro Aro no Mi",
+
+    "Iku Iku no Mi",
+
+    "Iba Iba no Mi",
+
+    // Логия
+
+    "Moku Moku no Mi",
+
+    "Suna Suna no Mi",
+
+    "Mera Mera no Mi",
+
+    "Goro Goro no Mi",
+
+    "Hie Hie no Mi",
+
+    "Magu Magu no Mi",
+
+    "Pika Pika no Mi",
+
+    "Yami Yami no Mi",
+
+    "Gasu Gasu no Mi",
+
+    "Mori Mori no Mi",
+
+    "Numa Numa no Mi",
+
+    // Зоан
+
+    "Hito Hito no Mi",
+
+    "Hito Hito no Mi, Model: Nika",
+
+    "Ushi Ushi no Mi, Model: Bison",
+
+    "Tori Tori no Mi, Model: Falcon",
+
+    "Inu Inu no Mi, Model: Dachshund",
+
+    "Mogu Mogu no Mi",
+
+    "Inu Inu no Mi, Model: Jackal",
+
+    "Uma Uma no Mi",
+
+    "Neko Neko no Mi, Model: Leopard",
+
+    "Zou Zou no Mi",
+
+    "Inu Inu no Mi, Model: Wolf",
+
+    "Ushi Ushi no Mi, Model: Giraffe",
+
+    "Hebi Hebi no Mi, Model: King Cobra",
+
+    "Hebi Hebi no Mi, Model: Anaconda",
+
+    "Kame Kame no Mi",
+
+    "Sara Sara no Mi, Model: Axolotl",
+
+    "Tori Tori no Mi, Model: Phoenix",
+
+    "Hito Hito no Mi, Model: Daibutsu",
+
+    "Uo Uo no Mi, Model: Seiryu",
+
+    "Inu Inu no Mi, Model: Kyubi no Kitsune",
+
+    "Hebi Hebi no Mi, Model: Yamata no Orochi",
+
+    "Inu Inu no Mi, Model: Okuchi no Makami",
+
+    "Uma Uma no Mi, Model: Pegasus",
+
+    "Ryu Ryu no Mi, Model: Pteranodon",
+
+    "Ryu Ryu no Mi, Model: Brachiosaurus",
+
+    "Ryu Ryu no Mi, Model: Spinosaurus",
+
+    "Ryu Ryu no Mi, Model: Allosaurus",
+
+    "Zou Zou no Mi, Model: Mammoth",
+
+    "Ryu Ryu no Mi, Model: Kirin",
+
+    "Ryu Ryu no Mi, Model: Nidhöggr",
+
+    "Risu Risu no Mi, Model: Ratatoskr",
+
+    "Inu Inu no Mi, Model: Cerberus",
+
+    "Akuma no Mi"
+
+];
+
+let totalChoices = 0;
+
+function getRandomFruit() {
+
+    const index = Math.floor(Math.random() * fruits.length);
+
+    const fruit = fruits[index];
+
+    document.getElementById("fruit").textContent = fruit;
+
+    document.getElementById("category").textContent =
+
+        index < 92 ? "Парамеция / Логия / Зоан" : "Дьявольский фрукт";
+
+    totalChoices++;
+
+    document.getElementById("counter").textContent = totalChoices;
+
+}
+
+</script>
+
+</body>
+
+</html>
