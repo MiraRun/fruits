@@ -1,503 +1,924 @@
+
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Дьявольские фрукты — One Piece</title>
-
-    <style>
-
-        * {
-
-            box-sizing: border-box;
-
-        }
-
-        body {
-
-            margin: 0;
-
-            min-height: 100vh;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            padding: 20px;
-
-            font-family: Arial, sans-serif;
-
-            color: white;
-
-            background: linear-gradient(135deg, #172554, #111827, #431407);
-
-        }
-
-        .container {
-
-            width: 100%;
-
-            max-width: 500px;
-
-            padding: 35px 25px;
-
-            text-align: center;
-
-            background: rgba(255, 255, 255, 0.08);
-
-            border: 1px solid rgba(255, 255, 255, 0.15);
-
-            border-radius: 20px;
-
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
-
-        }
-
-        h1 {
-
-            margin-top: 0;
-
-            font-size: 28px;
-
-        }
-
-        .subtitle {
-
-            color: #cbd5e1;
-
-            margin-bottom: 35px;
-
-        }
-
-        .fruit {
-
-            min-height: 110px;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            margin: 20px 0;
-
-            padding: 20px;
-
-            font-size: 25px;
-
-            font-weight: bold;
-
-            color: #ffb36b;
-
-            overflow-wrap: anywhere;
-
-        }
-
-        button {
-
-            width: 100%;
-
-            padding: 16px;
-
-            border: none;
-
-            border-radius: 12px;
-
-            background: #ff6b35;
-
-            color: white;
-
-            font-size: 18px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-
-            transition: 0.2s;
-
-        }
-
-        button:hover {
-
-            background: #e85a25;
-
-            transform: scale(1.02);
-
-        }
-
-        button:active {
-
-            transform: scale(0.98);
-
-        }
-
-        .counter {
-
-            margin-top: 20px;
-
-            color: #94a3b8;
-
-            font-size: 14px;
-
-        }
-
-        .category {
-
-            color: #cbd5e1;
-
-            font-size: 14px;
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Piece — Энциклопедия</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #172554, #111827, #431407);
+}
+
+button, input {
+    font: inherit;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    background: #ff6b35;
+}
+
+.panel {
+    display: none;
+    padding: 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* ФРУКТЫ */
+
+.fruit-box {
+    max-width: 550px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.fruit-result {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-wrap: anywhere;
+    padding: 20px;
+    margin: 20px 0;
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffb36b;
+}
+
+.fruit-category {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.main-button {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff6b35;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    background: #e85a25;
+    transform: scale(1.02);
+}
+
+.main-button:active {
+    transform: scale(0.98);
+}
+
+.counter {
+    margin-top: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ТЕХНИКИ */
+
+.tech-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.style-button {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    background: #334155;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.style-button:hover,
+.style-button.active {
+    background: #ff6b35;
+}
+
+.tech-content {
+    min-width: 0;
+}
+
+.search {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #64748b;
+    border-radius: 10px;
+    background: #1e293b;
+    color: white;
+}
+
+.search::placeholder {
+    color: #94a3b8;
+}
+
+.tech-card {
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+}
+
+.tech-card h3 {
+    margin: 0 0 8px;
+    color: #ffb36b;
+}
+
+.tech-card p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #475569;
+    color: #e2e8f0;
+    font-size: 12px;
+}
+
+.back-button {
+    display: none;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+}
+
+.empty {
+    color: #cbd5e1;
+    padding: 20px 0;
+}
+
+footer {
+    padding: 25px 0 10px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .tech-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .style-button {
+        font-size: 13px;
+        min-height: 48px;
+    }
+
+    .fruit-result {
+        font-size: 22px;
+    }
+
+    .back-button.show {
+        display: block;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>🍈 Дьявольские фрукты</h1>
+<header>
+    <h1>☠️ ONE PIECE</h1>
+    <p>Энциклопедия дьявольских фруктов и боевых техник</p>
+</header>
 
-    <div class="subtitle">One Piece — выбери свою судьбу!</div>
-
-    <div class="category" id="category">
-
-        Нажми кнопку, чтобы получить фрукт
-
-    </div>
-
-    <div class="fruit" id="fruit">
-
-        ?
-
-    </div>
-
-    <button onclick="getRandomFruit()">
-
-        🎲 Выбрать фрукт
-
+<div class="tabs">
+    <button class="tab active" data-tab="fruits">
+        🍈 Дьявольские фрукты
     </button>
 
-    <div class="counter">
+    <button class="tab" data-tab="techniques">
+        ⚔️ Боевые техники
+    </button>
+</div>
 
-        Всего выборов: <span id="counter">0</span>
+<!-- РАЗДЕЛ ФРУКТОВ -->
+
+<section class="panel active" id="fruits">
+
+    <div class="fruit-box">
+
+        <h2>Случайный дьявольский фрукт</h2>
+
+        <p class="fruit-category" id="fruitCategory">
+            Нажми кнопку, чтобы узнать свою судьбу
+        </p>
+
+        <div class="fruit-result" id="fruitResult">?</div>
+
+        <button class="main-button" id="fruitButton">
+            🎲 Выбрать фрукт
+        </button>
+
+        <div class="counter">
+            Всего выборов: <span id="counter">0</span>
+        </div>
 
     </div>
+
+</section>
+
+<!-- РАЗДЕЛ ТЕХНИК -->
+
+<section class="panel" id="techniques">
+
+    <h2>⚔️ Боевые техники</h2>
+
+    <p style="color:#cbd5e1">
+        Выбирай боевой стиль и изучай его приёмы.
+        Дьявольские фрукты находятся в отдельном разделе.
+    </p>
+
+    <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="🔎 Найти технику или стиль..."
+    >
+
+    <button class="back-button" id="backButton">
+        ← Все боевые стили
+    </button>
+
+    <div class="tech-layout">
+
+        <nav class="sidebar" id="sidebar"></nav>
+
+        <main class="tech-content" id="techContent">
+            <h2>Выбери боевой стиль</h2>
+            <p style="color:#cbd5e1">
+                Здесь появятся описание и список техник.
+            </p>
+        </main>
+
+    </div>
+
+</section>
+
+<footer>
+    Неофициальный фанатский справочник по One Piece
+</footer>
 
 </div>
 
 <script>
 
+// ==========================================
+// 1. ДЬЯВОЛЬСКИЕ ФРУКТЫ
+// ==========================================
+
 const fruits = [
 
     // Парамеция
 
-    "Gomu Gomu no Mi",
-
-    "Bara Bara no Mi",
-
-    "Sube Sube no Mi",
-
-    "Bomu Bomu no Mi",
-
-    "Kiro Kiro no Mi",
-
-    "Hana Hana no Mi",
-
-    "Doru Doru no Mi",
-
-    "Baku Baku no Mi",
-
-    "Mane Mane no Mi",
-
-    "Supa Supa no Mi",
-
-    "Toge Toge no Mi",
-
-    "Ori Ori no Mi",
-
-    "Bane Bane no Mi",
-
-    "Ito Ito no Mi",
-
-    "Noro Noro no Mi",
-
-    "Doa Doa no Mi",
-
-    "Awa Awa no Mi",
-
-    "Beri Beri no Mi",
-
-    "Sabi Sabi no Mi",
-
-    "Shari Shari no Mi",
-
-    "Horo Horo no Mi",
-
-    "Yomi Yomi no Mi",
-
-    "Kage Kage no Mi",
-
-    "Suke Suke no Mi",
-
-    "Nikyu Nikyu no Mi",
-
-    "Toshi Toshi no Mi",
-
-    "Jiki Jiki no Mi",
-
-    "Ope Ope no Mi",
-
-    "Shiro Shiro no Mi",
-
-    "Wara Wara no Mi",
-
-    "Oto Oto no Mi",
-
-    "Mero Mero no Mi",
-
-    "Doku Doku no Mi",
-
-    "Horu Horu no Mi",
-
-    "Choki Choki no Mi",
-
-    "Gura Gura no Mi",
-
-    "Kira Kira no Mi",
-
-    "Poke Poke no Mi",
-
-    "Woshu Woshu no Mi",
-
-    "Fuwa Fuwa no Mi",
-
-    "Deka Deka no Mi",
-
-    "Mato Mato no Mi",
-
-    "Fuku Fuku no Mi",
-
-    "Hobi Hobi no Mi",
-
-    "Buki Buki no Mi",
-
-    "Guru Guru no Mi",
-
-    "Beta Beta no Mi",
-
-    "Zushi Zushi no Mi",
-
-    "Bari Bari no Mi",
-
-    "Nui Nui no Mi",
-
-    "Giro Giro no Mi",
-
-    "Ato Ato no Mi",
-
-    "Jake Jake no Mi",
-
-    "Pamu Pamu no Mi",
-
-    "Sui Sui no Mi",
-
-    "Ton Ton no Mi",
-
-    "Hira Hira no Mi",
-
-    "Ishi Ishi no Mi",
-
-    "Fude Fude no Mi",
-
-    "Nagi Nagi no Mi",
-
-    "Chiyu Chiyu no Mi",
-
-    "Maki Maki no Mi",
-
-    "Soru Soru no Mi",
-
-    "Mira Mira no Mi",
-
-    "Pero Pero no Mi",
-
-    "Bisu Bisu no Mi",
-
-    "Bata Bata no Mi",
-
-    "Buku Buku no Mi",
-
-    "Kuri Kuri no Mi",
-
-    "Shibo Shibo no Mi",
-
-    "Memo Memo no Mi",
-
-    "Mochi Mochi no Mi",
-
-    "Hoya Hoya no Mi",
-
-    "Netsu Netsu no Mi",
-
-    "Kuku Kuku no Mi",
-
-    "Gocha Gocha no Mi",
-
-    "Oshi Oshi no Mi",
-
-    "Kobu Kobu no Mi",
-
-    "Kibi Kibi no Mi",
-
-    "Toki Toki no Mi",
-
-    "Juku Juku no Mi",
-
-    "Shiku Shiku no Mi",
-
-    "Wapu Wapu no Mi",
-
-    "Riki Riki no Mi",
-
-    "Nomi Nomi no Mi",
-
-    "Shima Shima no Mi",
-
-    "Gabu Gabu no Mi",
-
-    "Aro Aro no Mi",
-
-    "Iku Iku no Mi",
-
-    "Iba Iba no Mi",
+    {name:"Gomu Gomu no Mi", type:"Парамеция"},
+    {name:"Bara Bara no Mi", type:"Парамеция"},
+    {name:"Sube Sube no Mi", type:"Парамеция"},
+    {name:"Bomu Bomu no Mi", type:"Парамеция"},
+    {name:"Kiro Kiro no Mi", type:"Парамеция"},
+    {name:"Hana Hana no Mi", type:"Парамеция"},
+    {name:"Doru Doru no Mi", type:"Парамеция"},
+    {name:"Baku Baku no Mi", type:"Парамеция"},
+    {name:"Mane Mane no Mi", type:"Парамеция"},
+    {name:"Supa Supa no Mi", type:"Парамеция"},
+    {name:"Toge Toge no Mi", type:"Парамеция"},
+    {name:"Ori Ori no Mi", type:"Парамеция"},
+    {name:"Bane Bane no Mi", type:"Парамеция"},
+    {name:"Ito Ito no Mi", type:"Парамеция"},
+    {name:"Noro Noro no Mi", type:"Парамеция"},
+    {name:"Doa Doa no Mi", type:"Парамеция"},
+    {name:"Awa Awa no Mi", type:"Парамеция"},
+    {name:"Beri Beri no Mi", type:"Парамеция"},
+    {name:"Sabi Sabi no Mi", type:"Парамеция"},
+    {name:"Shari Shari no Mi", type:"Парамеция"},
+    {name:"Horo Horo no Mi", type:"Парамеция"},
+    {name:"Yomi Yomi no Mi", type:"Парамеция"},
+    {name:"Kage Kage no Mi", type:"Парамеция"},
+    {name:"Suke Suke no Mi", type:"Парамеция"},
+    {name:"Nikyu Nikyu no Mi", type:"Парамеция"},
+    {name:"Toshi Toshi no Mi", type:"Парамеция"},
+    {name:"Jiki Jiki no Mi", type:"Парамеция"},
+    {name:"Ope Ope no Mi", type:"Парамеция"},
+    {name:"Shiro Shiro no Mi", type:"Парамеция"},
+    {name:"Wara Wara no Mi", type:"Парамеция"},
+    {name:"Oto Oto no Mi", type:"Парамеция"},
+    {name:"Mero Mero no Mi", type:"Парамеция"},
+    {name:"Doku Doku no Mi", type:"Парамеция"},
+    {name:"Horu Horu no Mi", type:"Парамеция"},
+    {name:"Choki Choki no Mi", type:"Парамеция"},
+    {name:"Gura Gura no Mi", type:"Парамеция"},
+    {name:"Kira Kira no Mi", type:"Парамеция"},
+    {name:"Poke Poke no Mi", type:"Парамеция"},
+    {name:"Woshu Woshu no Mi", type:"Парамеция"},
+    {name:"Fuwa Fuwa no Mi", type:"Парамеция"},
+    {name:"Deka Deka no Mi", type:"Парамеция"},
+    {name:"Mato Mato no Mi", type:"Парамеция"},
+    {name:"Fuku Fuku no Mi", type:"Парамеция"},
+    {name:"Hobi Hobi no Mi", type:"Парамеция"},
+    {name:"Buki Buki no Mi", type:"Парамеция"},
+    {name:"Guru Guru no Mi", type:"Парамеция"},
+    {name:"Beta Beta no Mi", type:"Парамеция"},
+    {name:"Zushi Zushi no Mi", type:"Парамеция"},
+    {name:"Bari Bari no Mi", type:"Парамеция"},
+    {name:"Nui Nui no Mi", type:"Парамеция"},
+    {name:"Giro Giro no Mi", type:"Парамеция"},
+    {name:"Ato Ato no Mi", type:"Парамеция"},
+    {name:"Jake Jake no Mi", type:"Парамеция"},
+    {name:"Pamu Pamu no Mi", type:"Парамеция"},
+    {name:"Sui Sui no Mi", type:"Парамеция"},
+    {name:"Ton Ton no Mi", type:"Парамеция"},
+    {name:"Hira Hira no Mi", type:"Парамеция"},
+    {name:"Ishi Ishi no Mi", type:"Парамеция"},
+    {name:"Fude Fude no Mi", type:"Парамеция"},
+    {name:"Nagi Nagi no Mi", type:"Парамеция"},
+    {name:"Chiyu Chiyu no Mi", type:"Парамеция"},
+    {name:"Maki Maki no Mi", type:"Парамеция"},
+    {name:"Soru Soru no Mi", type:"Парамеция"},
+    {name:"Mira Mira no Mi", type:"Парамеция"},
+    {name:"Pero Pero no Mi", type:"Парамеция"},
+    {name:"Bisu Bisu no Mi", type:"Парамеция"},
+    {name:"Bata Bata no Mi", type:"Парамеция"},
+    {name:"Buku Buku no Mi", type:"Парамеция"},
+    {name:"Kuri Kuri no Mi", type:"Парамеция"},
+    {name:"Shibo Shibo no Mi", type:"Парамеция"},
+    {name:"Memo Memo no Mi", type:"Парамеция"},
+    {name:"Mochi Mochi no Mi", type:"Особая парамеция"},
+    {name:"Hoya Hoya no Mi", type:"Парамеция"},
+    {name:"Netsu Netsu no Mi", type:"Парамеция"},
+    {name:"Kuku Kuku no Mi", type:"Парамеция"},
+    {name:"Gocha Gocha no Mi", type:"Парамеция"},
+    {name:"Oshi Oshi no Mi", type:"Парамеция"},
+    {name:"Kobu Kobu no Mi", type:"Парамеция"},
+    {name:"Kibi Kibi no Mi", type:"Парамеция"},
+    {name:"Toki Toki no Mi", type:"Парамеция"},
+    {name:"Juku Juku no Mi", type:"Парамеция"},
+    {name:"Shiku Shiku no Mi", type:"Парамеция"},
+    {name:"Wapu Wapu no Mi", type:"Парамеция"},
+    {name:"Riki Riki no Mi", type:"Парамеция"},
+    {name:"Nomi Nomi no Mi", type:"Парамеция"},
+    {name:"Shima Shima no Mi", type:"Парамеция"},
+    {name:"Gabu Gabu no Mi", type:"Парамеция"},
+    {name:"Aro Aro no Mi", type:"Парамеция"},
+    {name:"Iku Iku no Mi", type:"Парамеция"},
+    {name:"Iba Iba no Mi", type:"Парамеция"},
 
     // Логия
 
-    "Moku Moku no Mi",
-
-    "Suna Suna no Mi",
-
-    "Mera Mera no Mi",
-
-    "Goro Goro no Mi",
-
-    "Hie Hie no Mi",
-
-    "Magu Magu no Mi",
-
-    "Pika Pika no Mi",
-
-    "Yami Yami no Mi",
-
-    "Gasu Gasu no Mi",
-
-    "Mori Mori no Mi",
-
-    "Numa Numa no Mi",
-
-    "Pasa Pasa no Mi",
+    {name:"Moku Moku no Mi", type:"Логия"},
+    {name:"Suna Suna no Mi", type:"Логия"},
+    {name:"Mera Mera no Mi", type:"Логия"},
+    {name:"Goro Goro no Mi", type:"Логия"},
+    {name:"Hie Hie no Mi", type:"Логия"},
+    {name:"Magu Magu no Mi", type:"Логия"},
+    {name:"Pika Pika no Mi", type:"Логия"},
+    {name:"Yami Yami no Mi", type:"Логия"},
+    {name:"Gasu Gasu no Mi", type:"Логия"},
+    {name:"Mori Mori no Mi", type:"Логия"},
+    {name:"Numa Numa no Mi", type:"Логия"},
 
     // Зоан
 
-    "Hito Hito no Mi",
-
-    "Hito Hito no Mi, Model: Nika",
-
-    "Ushi Ushi no Mi, Model: Bison",
-
-    "Tori Tori no Mi, Model: Falcon",
-
-    "Inu Inu no Mi, Model: Dachshund",
-
-    "Mogu Mogu no Mi",
-
-    "Inu Inu no Mi, Model: Jackal",
-
-    "Uma Uma no Mi",
-
-    "Neko Neko no Mi, Model: Leopard",
-
-    "Zou Zou no Mi",
-
-    "Inu Inu no Mi, Model: Wolf",
-
-    "Ushi Ushi no Mi, Model: Giraffe",
-
-    "Hebi Hebi no Mi, Model: King Cobra",
-
-    "Hebi Hebi no Mi, Model: Anaconda",
-
-    "Kame Kame no Mi",
-
-    "Sara Sara no Mi, Model: Axolotl",
-
-    "Tori Tori no Mi, Model: Phoenix",
-
-    "Hito Hito no Mi, Model: Daibutsu",
-
-    "Uo Uo no Mi, Model: Seiryu",
-
-    "Inu Inu no Mi, Model: Kyubi no Kitsune",
-
-    "Hebi Hebi no Mi, Model: Yamata no Orochi",
-
-    "Inu Inu no Mi, Model: Okuchi no Makami",
-
-    "Uma Uma no Mi, Model: Pegasus",
-
-    "Ryu Ryu no Mi, Model: Pteranodon",
-
-    "Ryu Ryu no Mi, Model: Brachiosaurus",
-
-    "Ryu Ryu no Mi, Model: Spinosaurus",
-
-    "Ryu Ryu no Mi, Model: Allosaurus",
-
-    "Zou Zou no Mi, Model: Mammoth",
-
-    "Ryu Ryu no Mi, Model: Kirin",
-
-    "Ryu Ryu no Mi, Model: Nidhöggr",
-
-    "Risu Risu no Mi, Model: Ratatoskr",
-
-    "Inu Inu no Mi, Model: Cerberus",
-
-    "Akuma no Mi"
-
+    {name:"Hito Hito no Mi", type:"Зоан"},
+    {name:"Hito Hito no Mi, Model: Nika", type:"Мифический зоан"},
+    {name:"Ushi Ushi no Mi, Model: Bison", type:"Зоан"},
+    {name:"Tori Tori no Mi, Model: Falcon", type:"Зоан"},
+    {name:"Inu Inu no Mi, Model: Dachshund", type:"Зоан"},
+    {name:"Mogu Mogu no Mi", type:"Зоан"},
+    {name:"Inu Inu no Mi, Model: Jackal", type:"Зоан"},
+    {name:"Uma Uma no Mi", type:"Зоан"},
+    {name:"Neko Neko no Mi, Model: Leopard", type:"Зоан"},
+    {name:"Zou Zou no Mi", type:"Зоан"},
+    {name:"Inu Inu no Mi, Model: Wolf", type:"Зоан"},
+    {name:"Ushi Ushi no Mi, Model: Giraffe", type:"Зоан"},
+    {name:"Hebi Hebi no Mi, Model: King Cobra", type:"Зоан"},
+    {name:"Hebi Hebi no Mi, Model: Anaconda", type:"Зоан"},
+    {name:"Kame Kame no Mi", type:"Зоан"},
+    {name:"Sara Sara no Mi, Model: Axolotl", type:"Зоан"},
+    {name:"Tori Tori no Mi, Model: Phoenix", type:"Мифический зоан"},
+    {name:"Hito Hito no Mi, Model: Daibutsu", type:"Мифический зоан"},
+    {name:"Uo Uo no Mi, Model: Seiryu", type:"Мифический зоан"},
+    {name:"Inu Inu no Mi, Model: Kyubi no Kitsune", type:"Мифический зоан"},
+    {name:"Hebi Hebi no Mi, Model: Yamata no Orochi", type:"Мифический зоан"},
+    {name:"Inu Inu no Mi, Model: Okuchi no Makami", type:"Мифический зоан"},
+    {name:"Uma Uma no Mi, Model: Pegasus", type:"Мифический зоан"},
+    {name:"Ryu Ryu no Mi, Model: Pteranodon", type:"Древний зоан"},
+    {name:"Ryu Ryu no Mi, Model: Brachiosaurus", type:"Древний зоан"},
+    {name:"Ryu Ryu no Mi, Model: Spinosaurus", type:"Древний зоан"},
+    {name:"Ryu Ryu no Mi, Model: Allosaurus", type:"Древний зоан"},
+    {name:"Zou Zou no Mi, Model: Mammoth", type:"Древний зоан"},
+    {name:"Ryu Ryu no Mi, Model: Kirin", type:"Мифический зоан"},
+    {name:"Ryu Ryu no Mi, Model: Nidhöggr", type:"Мифический зоан"},
+    {name:"Risu Risu no Mi, Model: Ratatoskr", type:"Мифический зоан"},
+    {name:"Inu Inu no Mi, Model: Cerberus", type:"Мифический зоан"},
+    {name:"Akuma no Mi", type:"Неизвестный тип"}
 ];
 
 let totalChoices = 0;
 
 function getRandomFruit() {
+    const fruit = fruits[Math.floor(Math.random() * fruits.length)];
 
-    const index = Math.floor(Math.random() * fruits.length);
-
-    const fruit = fruits[index];
-
-    document.getElementById("fruit").textContent = fruit;
-
-    document.getElementById("category").textContent =
-
-        index < 92 ? "Парамеция / Логия / Зоан" : "Дьявольский фрукт";
+    document.getElementById("fruitResult").textContent = fruit.name;
+    document.getElementById("fruitCategory").textContent = fruit.type;
 
     totalChoices++;
 
     document.getElementById("counter").textContent = totalChoices;
-
 }
+
+document.getElementById("fruitButton").addEventListener("click", getRandomFruit);
+
+
+// ==========================================
+// 2. БОЕВЫЕ ТЕХНИКИ
+// ==========================================
+
+const styles = [
+
+{
+name:"Рокушики",
+description:"Шесть сверхчеловеческих боевых техник. Изначально используются агентами Cipher Pol. Рокуоган является секретным высшим приёмом.",
+techniques:[
+["Soru","Мгновенное ускорение за счёт серии быстрых движений ног."],
+["Geppo","Прыжки в воздухе благодаря мощным ударам ногами по воздуху."],
+["Tekkai","Напряжение мышц до такой степени, что тело становится очень твёрдым."],
+["Rankyaku","Удар ногой, создающий летящий воздушный клинок."],
+["Shigan","Удар пальцем с огромной скоростью и силой."],
+["Kami-e","Расслабление тела и уклонение от атак благодаря гибкости."],
+["Rokuogan","Секретный разрушительный удар двумя кулаками, создающий мощную ударную волну."]
+]
+},
+
+{
+name:"Рыбочеловеческое каратэ",
+description:"Боевой стиль рыбочеловеков. Позволяет использовать воду как средство атаки и передавать силу через водную среду.",
+techniques:[
+["Samegawara Seiken","Мощный прямой удар кулаком."],
+["Yarinami","Атака с использованием направленного водного потока."],
+["Karakusagawara Seiken","Разрушительный удар в стиле рыбочеловеческого каратэ."],
+["Gosenmaigawara Seiken","Мощный удар, использующий силу водной среды."],
+["Buraikan","Мощная водная атака Джимбе."],
+["Vagabond Drill","Разрушительная техника Джимбе, передающая ударную силу через воду."],
+["Shark Brick Fist","Удар, использующий принципы рыбочеловеческого каратэ."]
+]
+},
+
+{
+name:"Рыбочеловеческое дзюдзюцу",
+description:"Боевой стиль, основанный на бросках, захватах и управлении водными потоками.",
+techniques:[
+["Kairyū Ipponzeoi","Бросок противника с использованием движения воды."],
+["Uchimizu","Использование воды для атаки с расстояния."],
+["Mizugokoro","Техника управления и направления водного потока."]
+]
+},
+
+{
+name:"Стиль Чёрной ноги",
+description:"Стиль Санджи. Основу составляют удары ногами, вращения и акробатические движения.",
+techniques:[
+["Collier","Удар ногой в область шеи."],
+["Épaule","Удар ногой в плечо."],
+["Concassé","Мощный удар пяткой сверху вниз."],
+["Mouton Shot","Мощная ударная атака ногой."],
+["Anti-Manner Kick Course","Сильный удар ногой снизу вверх."],
+["Party Table Kick Course","Вращательные удары ногами по нескольким противникам."],
+["Diable Jambe","Разогрев ноги до высокой температуры, усиливающий удары."],
+["Ifrit Jambe","Продвинутая версия Diable Jambe с усилением при помощи Хаки."]
+]
+},
+
+{
+name:"Сантōрю — три меча",
+description:"Основной стиль Зоро. Использование трёх мечей одновременно.",
+techniques:[
+["Oni Giri","Классический перекрёстный удар тремя мечами."],
+["Tora Gari","Мощная рубящая атака."],
+["Santoryu Ogi: Sanzen Sekai","Особая техника трёх мечей с вращением клинков."],
+["108 Pound Phoenix","Дистанционная атака воздушным разрезом."],
+["Purgatory Onigiri","Усиленная версия Oni Giri."],
+["Rengoku Onigiri","Мощная атака перекрёстными ударами."],
+["Ashura","Особое состояние Зоро, создающее образ девяти мечей и трёх голов."],
+["King of Hell Three Sword Style","Стиль, сочетающий три меча и продвинутое Хаки."]
+]
+},
+
+{
+name:"Другие стили меча",
+description:"Различные школы владения мечами, используемые Зоро и другими мечниками.",
+techniques:[
+["Ittoryu","Стиль боя с одним мечом."],
+["Nitoryu","Стиль боя с двумя мечами."],
+["Kyutoryu","Особая техника Зоро, создающая образ девяти мечей."],
+["Oden Nitoryu","Двухмечевой стиль Одэна."],
+["Togen Totsuka","Знаменитая мощная атака Одэна двумя мечами."],
+["Foxfire Style","Стиль Кинэмона, позволяющий рассекать огонь."]
+]
+},
+
+{
+name:"Хаки",
+description:"Сила воли. Основные типы — наблюдение, вооружение и королевское Хаки.",
+techniques:[
+["Kenbunshoku Haki","Позволяет чувствовать присутствие, намерения и движения других существ."],
+["Future Sight","Продвинутое Хаки наблюдения, позволяющее видеть ближайшее будущее."],
+["Busoshoku Haki","Создание защитного покрытия и усиление атак."],
+["Emission","Передача Хаки вооружения на расстояние."],
+["Internal Destruction","Продвинутая техника, позволяющая разрушать цель изнутри."],
+["Haoshoku Haki","Королевское Хаки, способное подавлять волю слабых противников."],
+["Conqueror's Coating","Продвинутое применение королевского Хаки для усиления атак."]
+]
+},
+
+{
+name:"Рюсокен",
+description:"Боевой стиль Сабо. Характерная особенность — использование пальцев в форме драконьих когтей.",
+techniques:[
+["Dragon Claw","Удар пальцами, сложенными в форму драконьих когтей."],
+["Dragon's Breath","Разрушительная техника, использующая силу захвата и удара."],
+["Ryusoken","Боевой стиль, направленный на разрушение и захват."]
+]
+},
+
+{
+name:"Хассокен",
+description:"Боевой стиль семьи Чинжао. Основан на ударах и передаче вибраций.",
+techniques:[
+["Hasshoken","Удары, создающие мощные вибрации."],
+["Hasshoken: Hakoku","Разрушительная атака с использованием силы вибрации."]
+]
+},
+
+{
+name:"Электро",
+description:"Боевой стиль минков. Позволяет выпускать электрическую энергию через тело.",
+techniques:[
+["Electro","Электрический разряд, применяемый при физических атаках."],
+["Electro-enhanced attacks","Усиление обычных ударов электричеством."]
+]
+},
+
+{
+name:"Окама-кэнпо",
+description:"Боевой стиль, сочетающий акробатику, удары ногами и необычные движения.",
+techniques:[
+["Okama Kenpo","Боевой стиль Бентама, основанный на акробатике и ударах."],
+["Newkama Kenpo","Развитая разновидность боевого искусства Ньюкама."]
+]
+},
+
+{
+name:"Ниндзюцу",
+description:"Боевые искусства ниндзя страны Вано. Включают скрытность, использование оружия и специальные приёмы.",
+techniques:[
+["Ninja Arts","Общее название боевых приёмов ниндзя."],
+["Shuriken","Метание сюрикенов."],
+["Kawarimi","Тактика уклонения или подмены, характерная для образа ниндзя."]
+]
+},
+
+{
+name:"Погодные техники Нами",
+description:"Использование климатического оружия и погодных явлений.",
+techniques:[
+["Thunderbolt Tempo","Создание электрического разряда."],
+["Thunder Breed Tempo","Усиленная электрическая атака."],
+["Mirage Tempo","Создание миражей."],
+["Cyclone Tempo","Создание воздушных потоков."],
+["Rain Tempo","Создание дождя."]
+]
+},
+
+{
+name:"Тактика Усоппа",
+description:"Дистанционный бой с помощью рогаток, снарядов, растений и ловушек.",
+techniques:[
+["Firebird Star","Огненный снаряд."],
+["Impact Wolf","Снаряд с мощным ударным воздействием."],
+["Green Star","Использование особых семян, создающих растения."],
+["Skull Bombgrass","Взрывная растительная атака."],
+["Usopp Spell","Психологическая атака, основанная на запугивании."]
+]
+},
+
+{
+name:"Киборг-техники Фрэнки",
+description:"Боевые способности Фрэнки, основанные на кибернетических улучшениях.",
+techniques:[
+["Strong Right","Механическая рука, способная выстреливать вперёд."],
+["Weapons Left","Использование встроенного вооружения левой руки."],
+["Coup de Vent","Мощный воздушный выстрел."],
+["Franky Radical Beam","Мощный энергетический луч."],
+["General Cannon","Атака с использованием вооружения General Franky."]
+]
+},
+
+{
+name:"Джио-Кэн",
+description:"Боевой стиль Лао Джи, основанный на ударах и физической силе.",
+techniques:[
+["Jio-Ken","Боевые удары, сочетающие силу и характерную технику движения."]
+]
+},
+
+{
+name:"Джао Кун До",
+description:"Боевой стиль Блу Гилли, основанный на использовании ног.",
+techniques:[
+["Jao Kun Do","Удары ногами и необычные движения нижней части тела."]
+]
+},
+
+{
+name:"Каппа-рю",
+description:"Стиль Кавамацу, сочетающий движения самурайского мечника и образ каппы.",
+techniques:[
+["Kappa Style","Круговые движения и мощные атаки."],
+["Kappa-ryu: Kappa Gari","Особая техника Кавамацу."]
+]
+},
+
+{
+name:"Лайф Ретёрн",
+description:"Техника полного контроля над собственным телом, мышцами, волосами и внутренними процессами.",
+techniques:[
+["Life Return","Позволяет управлять телом с высокой точностью."],
+["Seimei Kikan","Техника контроля над жизненными функциями организма."]
+]
+},
+
+{
+name:"Кунг-фу",
+description:"Боевой стиль, основанный на восточных боевых искусствах. Встречается у различных персонажей.",
+techniques:[
+["Kung Fu Point","Боевая форма Чоппера, использующая физическую силу и навыки кунг-фу."],
+["Kung Fu Arts","Различные удары и движения в стиле кунг-фу."]
+]
+},
+
+{
+name:"Сумо",
+description:"Борцовское искусство, основанное на захватах, толчках и выведении противника из равновесия.",
+techniques:[
+["Sumo Wrestling","Борьба с использованием толчков, бросков и захватов."],
+["Hasshoken Sumo","Сочетание борцовских приёмов и силы Хассокен."]
+]
+}
+
+];
+
+
+// ==========================================
+// 3. ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ
+// ==========================================
+
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        tabs.forEach(item => item.classList.remove("active"));
+        panels.forEach(item => item.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        document.getElementById(tab.dataset.tab)
+            .classList.add("active");
+    });
+});
+
+
+// ==========================================
+// 4. ПОСТРОЕНИЕ СПРАВОЧНИКА
+// ==========================================
+
+const sidebar = document.getElementById("sidebar");
+const techContent = document.getElementById("techContent");
+const search = document.getElementById("search");
+const backButton = document.getElementById("backButton");
+
+let currentStyle = null;
+
+function renderMenu() {
+    sidebar.innerHTML = "";
+
+    styles.forEach((style, index) => {
+        const button = document.createElement("button");
+
+        button.className = "style-button";
+        button.textContent = style.name;
+
+        button.addEventListener("click", () => {
+            currentStyle = index;
+            search.value = "";
+            renderStyle();
+        });
+
+        sidebar.appendChild(button);
+    });
+}
+
+function renderStyle() {
+    if (currentStyle === null) return;
+
+    const style = styles[currentStyle];
+
+    document.querySelectorAll(".style-button")
+        .forEach((button, index) => {
+            button.classList.toggle(
+                "active",
+                index === currentStyle
+            );
+        });
+
+    const query = search.value.toLowerCase().trim();
+
+    const filtered = style.techniques.filter(tech =>
+        tech[0].toLowerCase().includes(query) ||
+        tech[1].toLowerCase().includes(query)
+    );
+
+    let html = `
+        <h2>${style.name}</h2>
+        <p style="color:#cbd5e1;line-height:1.5">
+            ${style.description}
+        </p>
+        <h3>Техники (${filtered.length})</h3>
+    `;
+
+    if (filtered.length === 0) {
+        html += `<p class="empty">Ничего не найдено.</p>`;
+    }
+
+    filtered.forEach(tech => {
+        html += `
+            <div class="tech-card">
+                <h3>${tech[0]}</h3>
+                <p>${tech[1]}</p>
+                <span class="tag">Боевой приём</span>
+            </div>
+        `;
+    });
+
+    techContent.innerHTML = html;
+
+    backButton.classList.add("show");
+
+    if (window.innerWidth <= 700) {
+        sidebar.style.display = "none";
+    }
+}
+
+function showAllStyles() {
+    currentStyle = null;
+
+    sidebar.style.display = "";
+    backButton.classList.remove("show");
+
+    document.querySelectorAll(".style-button")
+        .forEach(button => button.classList.remove("active"));
+
+    techContent.innerHTML = `
+        <h2>Выбери боевой стиль</h2>
+        <p style="color:#cbd5e1">
+            Здесь появятся описание и список техник.
+        </p>
+    `;
+}
+
+backButton.addEventListener("click", showAllStyles);
+
+search.addEventListener("input", () => {
+    if (currentStyle !== null) {
+        renderStyle();
+    } else {
+        const query = search.value.toLowerCase().trim();
+
+        const matches = styles.filter(style =>
+            style.name.toLowerCase().includes(query) ||
+            style.description.toLowerCase().includes(query) ||
+            style.techniques.some(tech =>
+                tech[0].toLowerCase().includes(query) ||
+                tech[1].toLowerCase().includes(query)
+            )
+        );
+
+        sidebar.innerHTML = "";
+
+        matches.forEach(style => {
+            const index = styles.indexOf(style);
+            const button = document.createElement("button");
+
+            button.className = "style-button";
+            button.textContent = style.name;
+            button.addEventListener("click", () => {
+                currentStyle = index;
+                search.value = "";
+                renderStyle();
+            });
+
+            sidebar.appendChild(button);
+        });
+    }
+});
+
+renderMenu();
 
 </script>
 
 </body>
-
 </html>
